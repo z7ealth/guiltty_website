@@ -92,9 +92,9 @@ defmodule GuilttyWebsiteWeb.HomeLive do
               id="hero-release"
             >
               <span class="rounded-pp-full bg-pp-primary px-2 py-0.5 text-pp-on-primary pp-label-medium">
-                v0.31.0
+                v0.32.0
               </span>
-              <span>Zoom, read-only panes, fullscreen</span>
+              <span>guiltty's own title bar</span>
               <.pp_icon name="hero-arrow-right-micro" size="none" class="hero-pill-arrow size-4" />
             </a>
 
@@ -175,12 +175,22 @@ defmodule GuilttyWebsiteWeb.HomeLive do
             </div>
 
             <div class="mt-12 flex flex-wrap items-center justify-center gap-3">
-              <.pp_button href="/docs" size="md" id="cta-docs">
-                Documentation
+              <.pp_button
+                href="#install-band"
+                size="md"
+                id="cta-install"
+                class="min-w-40 justify-center"
+              >
+                Install
               </.pp_button>
-              <.pp_button href={@github} variant="outlined" size="md" id="cta-github">
-                <:start_icon><.github_mark class="size-5" /></:start_icon>
-                GitHub
+              <.pp_button
+                href="/docs"
+                variant="outlined"
+                size="md"
+                id="cta-docs"
+                class="min-w-40 justify-center"
+              >
+                Documentation
               </.pp_button>
             </div>
           </div>
@@ -196,7 +206,7 @@ defmodule GuilttyWebsiteWeb.HomeLive do
                 id="install-release"
                 class="hero-fine-link"
               >
-                v0.31.0
+                v0.32.0
               </a>
               <span aria-hidden="true">·</span>
               <.link navigate={~p"/docs#install"} class="hero-fine-link">More ways to install</.link>

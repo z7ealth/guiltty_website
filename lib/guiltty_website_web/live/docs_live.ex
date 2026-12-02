@@ -166,6 +166,8 @@ defmodule GuilttyWebsiteWeb.DocsLive do
     {"bold_is_bright", "true", "true or false", nil},
     {"broadcast_programs", ~s(["ssh", "mosh-client"]), "a list of program names", nil},
     {"tab_bar", ":bottom", ":bottom or :top", nil},
+    {"title_bar", ":compact", ":compact, :large or :none",
+     "guiltty's own title bar. :none for tiling desktops like niri. Hides in fullscreen."},
     {"pane_border", "[style: :solid, thickness: :thin, dim_inactive: true]",
      "style: :solid, :dashed, :double or :none; thickness: :thin or :thick; dim_inactive: true or false",
      "dim_inactive: the panes without the focus are dimmed."},
@@ -240,7 +242,7 @@ defmodule GuilttyWebsiteWeb.DocsLive do
   ]
 
   @by_hand_install ~S"""
-  v=0.31.0
+  v=0.32.0
   mkdir -p ~/.local/lib ~/.local/bin ~/.local/share/applications
   cp -a guiltty-$v-x86_64-linux/release ~/.local/lib/guiltty
   ln -sf ~/.local/lib/guiltty/lib/guiltty-$v/priv/guiltty ~/.local/bin/guiltty
@@ -387,6 +389,12 @@ defmodule GuilttyWebsiteWeb.DocsLive do
 
     # Where the tabs go: :bottom (the default) or :top.
     tab_bar: :bottom,
+
+    # guiltty's own title bar: :compact (the default), one text row tall,
+    # :large, two rows tall with a bigger logo and round buttons, or :none,
+    # no bar at all (for tiling desktops like niri, where you move windows
+    # with keys). It hides in fullscreen.
+    title_bar: :compact,
 
     # How the tabs look:
     #   :flat        side by side, the active one lighter, with
